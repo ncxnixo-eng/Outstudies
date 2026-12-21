@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#2E6146">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="outstudies">
+    <title>outstudies - แพลตฟอร์มการเรียนรู้ร่วมกันระหว่างสถานศึกษาและชุมชน</title>
+    <!-- โหลด Tailwind CSS v2 แบบไฟล์ CSS โดยตรง (เสถียรกว่า Play CDN บนมือถือ Android/iOS) -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <!-- โหลด Google Fonts: Kanit และ Sarabun เพื่อความสวยงามและอ่านง่ายในภาษาไทย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- โหลด Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* สีธีมของแอป (กำหนดเป็น CSS ตรงๆ เพื่อรองรับทุกเบราว์เซอร์ 100%) */
+        :root {
+            --nature-50: #F2F7F4;
+            --nature-100: #E1EFE6;
+            --nature-200: #C4DFCE;
+            --nature-500: #3D7A5A;
+            --nature-600: #2E6146;
+            --nature-700: #244D38;
+            --nature-800: #1D3E2E;
+            --earth-50: #FDF5F2;
+            --earth-100: #F9E6DF;
+            --earth-400: #DF7A53;
+            --earth-500: #CC5E37;
+            --earth-600: #B04A26;
+            --cream-50: #FCFBF7;
+            --cream-100: #F5F2EA;
+            --cream-200: #EAE4D3;
+        }
+        .bg-nature-50 { background-color: var(--nature-50) !important; }
+        .bg-nature-100 { background-color: var(--nature-100) !important; }
+        .bg-nature-500 { background-color: var(--nature-500) !important; }
+        .bg-nature-600 { background-color: var(--nature-600) !important; }
+        .bg-nature-700 { background-color: var(--nature-700) !important; }
+        .bg-nature-800 { background-color: var(--nature-800) !important; }
+        .hover\:bg-nature-700:hover { background-color: var(--nature-700) !important; }
+        .text-nature-100 { color: var(--nature-100) !important; }
+        .text-nature-500 { color: var(--nature-500) !important; }
+        .text-nature-600 { color: var(--nature-600) !important; }
+        .text-nature-700 { color: var(--nature-700) !important; }
+        .border-nature-100 { border-color: var(--nature-100) !important; }
+        .border-nature-200 { border-color: var(--nature-200) !important; }
+
+        .bg-earth-50 { background-color: var(--earth-50) !important; }
+        .bg-earth-100 { background-color: var(--earth-100) !important; }
+        .bg-earth-400 { background-color: var(--earth-400) !important; }
+        .bg-earth-500 { background-color: var(--earth-500) !important; }
+        .bg-earth-600 { background-color: var(--earth-600) !important; }
+        .hover\:bg-earth-600:hover { background-color: var(--earth-600) !important; }
+        .text-earth-400 { color: var(--earth-400) !important; }
+        .text-earth-500 { color: var(--earth-500) !important; }
+        .text-earth-600 { color: var(--earth-600) !important; }
+        .border-earth-100 { border-color: var(--earth-100) !important; }
+        .fill-earth-500 { fill: var(--earth-500) !important; }
+
+        .bg-cream-50 { background-color: var(--cream-50) !important; }
+        .bg-cream-100 { background-color: var(--cream-100) !important; }
+        .hover\:bg-cream-100:hover { background-color: var(--cream-100) !important; }
+        .border-cream-100 { border-color: var(--cream-100) !important; }
+        .border-cream-200 { border-color: var(--cream-200) !important; }
+
+        .from-nature-700 { --tw-gradient-from: var(--nature-700); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(36, 77, 56, 0)); }
+        .from-nature-600 { --tw-gradient-from: var(--nature-600); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(46, 97, 70, 0)); }
+        .via-nature-600 { --tw-gradient-stops: var(--tw-gradient-from), var(--nature-600), var(--tw-gradient-to, rgba(46, 97, 70, 0)); }
+        .to-nature-800 { --tw-gradient-to: var(--nature-800); }
+        .to-nature-500 { --tw-gradient-to: var(--nature-500); }
+
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+        body {
+            background-color: #FCFBF7;
+            color: #1F2937;
+            font-family: 'Sarabun', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 100dvh;
+            padding-top: env(safe-area-inset-top);
+        }
+        /* ป้องกัน iOS ซูมหน้าจออัตโนมัติเมื่อแตะช่องกรอกข้อมูล */
+        @media screen and (max-width: 768px) {
+            input, select, textarea {
+                font-size: 16px !important;
+            }
+        }
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Kanit', sans-serif;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        .line-clamp-1 {
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col pb-20 md:pb-0">
+
+    <!-- ==================== HEADER / DESKTOP NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-cream-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- โลโก้แอป -->
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('home')">
+                <div class="w-10 h-10 rounded-xl bg-nature-600 text-white flex items-center justify-center shadow-md shadow-nature-600/20">
+                    <i data-lucide="sprout" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="font-heading font-bold text-xl text-nature-700 tracking-tight leading-none block">outstudies</span>
+                    <span class="text-[11px] text-earth-500 font-medium leading-none">เรียนรู้ร่วมกัน...โรงเรียนกับชุมชน</span>
+                </div>
+            </div>
+
+            <!-- เมนูสำหรับหน้าจอ Desktop (ซ่อนบนมือถือ) -->
+            <nav class="hidden md:flex items-center gap-1 bg-cream-100 p-1 rounded-full border border-cream-200">
+                <button onclick="switchTab('home')" id="nav-desk-home" class="nav-desk-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all">
+                    <i data-lucide="compass" class="w-4 h-4"></i> แหล่งเรียนรู้
+                </button>
+                <button onclick="switchTab('calendar')" id="nav-desk-calendar" class="nav-desk-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all">
+                    <i data-lucide="calendar-days" class="w-4 h-4"></i> ปฏิทินกิจกรรม
+                </button>
+                <button onclick="switchTab('community')" id="nav-desk-community" class="nav-desk-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all">
+                    <i data-lucide="message-square-heart" class="w-4 h-4"></i> พื้นที่แลกเปลี่ยน
+                </button>
+                <button onclick="switchTab('profile')" id="nav-desk-profile" class="nav-desk-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all">
+                    <i data-lucide="user-circle" class="w-4 h-4"></i> โปรไฟล์
+                </button>
+            </nav>
+
+            <!-- ปุ่มแสดงบทบาทปัจจุบัน (ขวาบน) -->
+            <div onclick="switchTab('profile')" class="flex items-center gap-2 cursor-pointer bg-cream-50 hover:bg-cream-100 border border-cream-200 px-3 py-1.5 rounded-full transition-colors">
+                <div id="header-role-dot" class="w-2.5 h-2.5 rounded-full bg-nature-500"></div>
+                <span id="header-role-text" class="text-xs font-medium text-gray-700 hidden sm:inline">นักเรียน/ครู</span>
+                <img id="header-avatar" src="https://placehold.co/100x100/2E6146/FFFFFF?text=ST" alt="Avatar" class="w-7 h-7 rounded-full object-cover border border-white shadow-sm">
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+
+        <!-- หน้า 1: หน้าแรก (Feed / ค้นหาแหล่งเรียนรู้) -->
+        <section id="tab-home" class="tab-content animate-fade-in">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-nature-700 via-nature-600 to-nature-800 text-white p-6 sm:p-10 mb-8 shadow-lg shadow-nature-800/15">
+                <div class="absolute -right-10 -bottom-10 w-56 h-56 bg-white/10 rounded-full blur-2xl"></div>
+                <div class="absolute right-12 top-6 w-24 h-24 bg-earth-400/20 rounded-full blur-xl"></div>
+                
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm text-cream-50 text-xs font-medium px-3 py-1 rounded-full mb-3">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-earth-400"></i>
+                        เปิดห้องเรียนสู่โลกกว้างในชุมชน
+                    </span>
+                    <h1 class="font-heading text-2xl sm:text-4xl font-bold mb-3 leading-tight">
+                        ค้นพบแหล่งเรียนรู้และภูมิปัญญา<br class="hidden sm:block">รอบรั้วโรงเรียนของคุณ
+                    </h1>
+                    <p class="text-nature-100 text-sm sm:text-base mb-6 leading-relaxed">
+                        เชื่อมโยงคุณครู นักเรียน และปราชญ์ชาวบ้าน เพื่อร่วมสร้างประสบการณ์การเรียนรู้ที่ลงมือทำจริง อนุรักษ์วิถีท้องถิ่น และพัฒนาชุมชนอย่างยั่งยืน
+                    </p>
+
+                    <!-- ช่องค้นหา -->
+                    <div class="relative max-w-lg">
+                        <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                        <input 
+                            type="text" 
+                            id="search-input"
+                            oninput="renderPlaces()"
+                            placeholder="ค้นหาแหล่งเรียนรู้, ภูมิปัญญา, หรือชื่อหมู่บ้าน..." 
+                            class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white text-gray-800 placeholder-gray-400 text-sm shadow-md focus:outline-none focus:ring-2 focus:ring-earth-400"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- ตัวกรองหมวดหมู่ -->
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="font-heading text-lg sm:text-xl font-semibold text-gray-800 flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-5 h-5 text-earth-500"></i> แหล่งเรียนรู้แนะนำ
+                </h2>
+                <span id="places-count" class="text-xs font-medium text-gray-500 bg-cream-100 px-2.5 py-1 rounded-full">6 แห่ง</span>
+            </div>
+
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-6" id="category-filters">
+                <button onclick="setCategory('ทั้งหมด')" data-cat="ทั้งหมด" class="cat-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all bg-nature-600 text-white shadow-sm">ทั้งหมด</button>
+                <button onclick="setCategory('เกษตร')" data-cat="เกษตร" class="cat-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-gray-600 border border-cream-200 hover:border-nature-500">🌾 เกษตร</button>
+                <button onclick="setCategory('หัตถกรรม')" data-cat="หัตถกรรม" class="cat-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-gray-600 border border-cream-200 hover:border-nature-500">🧺 หัตถกรรม</button>
+                <button onclick="setCategory('วัฒนธรรม')" data-cat="วัฒนธรรม" class="cat-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-gray-600 border border-cream-200 hover:border-nature-500">🎭 วัฒนธรรม</button>
+                <button onclick="setCategory('สิ่งแวดล้อม')" data-cat="สิ่งแวดล้อม" class="cat-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-gray-600 border border-cream-200 hover:border-nature-500">🌳 สิ่งแวดล้อม</button>
+            </div>
+
+            <!-- กริดแสดงการ์ดแหล่งเรียนรู้ -->
+            <div id="places-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- จะถูกเติมด้วย JavaScript -->
+            </div>
+        </section>
+
+        <!-- หน้า 2: ปฏิทินกิจกรรม / จองเรียนรู้ -->
+        <section id="tab-calendar" class="tab-content hidden animate-fade-in">
+            <div class="mb-6">
+                <h1 class="font-heading text-2xl sm:text-3xl font-bold text-gray-800 mb-1">ปฏิทินกิจกรรม & เวิร์กชอป</h1>
+                <p class="text-sm text-gray-600">ลงทะเบียนเข้าร่วมกิจกรรมการเรียนรู้ร่วมกับชุมชนและปราชญ์ชาวบ้าน</p>
+            </div>
+
+            <!-- แถบสรุปสถานะ -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
+                <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-sm flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-nature-100 text-nature-600 flex items-center justify-center">
+                        <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500">กิจกรรมทั้งหมด</p>
+                        <p class="font-heading font-bold text-xl text-gray-800" id="stat-total-events">4</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-sm flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-earth-100 text-earth-500 flex items-center justify-center">
+                        <i data-lucide="ticket" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500">ลงทะเบียนแล้ว</p>
+                        <p class="font-heading font-bold text-xl text-earth-500" id="stat-registered-events">0</p>
+                    </div>
+                </div>
+                <div class="hidden sm:flex bg-white rounded-2xl p-4 border border-cream-200 shadow-sm items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500">ชั่วโมงสะสม</p>
+                        <p class="font-heading font-bold text-xl text-amber-600" id="stat-total-hours">12 ชม.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- รายการกิจกรรม -->
+            <div id="events-list" class="space-y-4">
+                <!-- จะถูกเติมด้วย JavaScript -->
+            </div>
+        </section>
+
+        <!-- หน้า 3: พื้นที่แลกเปลี่ยน (Community Board) -->
+        <section id="tab-community" class="tab-content hidden animate-fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h1 class="font-heading text-2xl sm:text-3xl font-bold text-gray-800 mb-1">พื้นที่แลกเปลี่ยนเรียนรู้</h1>
+                    <p class="text-sm text-gray-600">แบ่งปันประสบการณ์ เรื่องราวประทับใจ และโครงการร่วมระหว่างโรงเรียนและชุมชน</p>
+                </div>
+                <button onclick="openNewPostModal()" class="inline-flex items-center justify-center gap-2 bg-earth-500 hover:bg-earth-600 text-white px-5 py-2.5 rounded-2xl font-medium text-sm shadow-md shadow-earth-500/20 transition-all">
+                    <i data-lucide="pen-square" class="w-4 h-4"></i> เขียนโพสต์ใหม่
+                </button>
+            </div>
+
+            <!-- รายการโพสต์ -->
+            <div id="posts-list" class="space-y-5 max-w-3xl mx-auto">
+                <!-- จะถูกเติมด้วย JavaScript -->
+            </div>
+        </section>
+
+        <!-- หน้า 4: โปรไฟล์ของฉัน (Profile) -->
+        <section id="tab-profile" class="tab-content hidden animate-fade-in">
+            <div class="max-w-3xl mx-auto space-y-6">
+                <!-- การ์ดข้อมูลผู้ใช้ -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-24 bg-gradient-to-r from-nature-600 to-nature-500"></div>
+                    
+                    <div class="relative z-10 flex flex-col sm:flex-row items-center sm:items-end gap-4 pt-8 mb-6">
+                        <img id="profile-avatar" src="https://placehold.co/150x150/2E6146/FFFFFF?text=ST" alt="User" class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-md">
+                        <div class="text-center sm:text-left flex-1">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2 mb-1">
+                            <h2 id="profile-name" class="font-heading text-2xl font-bold text-gray-800">ด.ญ. กานต์สินี ใจดี</h2>
+                            <span id="profile-badge" class="inline-flex items-center self-center sm:self-auto gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-nature-100 text-nature-700">
+                                นักเรียน/ครู
+                            </span>
+                        </div>
+                        <p id="profile-org" class="text-sm text-gray-500">โรงเรียนสังขะวิทยา อ.สังขะ จ.สุรินทร์ • ชั้น ม.2</p>
+                    </div>
+                            <p id="profile-org" class="text-sm text-gray-500">โรงเรียนบ้านหนองแสงวิทยา • ชั้น ม.2</p>
+                        </div>
+                    </div>
+
+                    <!-- สลับบทบาทจำลอง -->
+                    <div class="bg-cream-50 border border-cream-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                        <div>
+                            <p class="text-sm font-semibold text-gray-800 flex items-center gap-1.5">
+                                <i data-lucide="repeat" class="w-4 h-4 text-earth-500"></i> สลับบทบาทจำลอง (Demo Mode)
+                            </p>
+                            <p class="text-xs text-gray-500">ทดลองมุมมองการใช้งานระหว่างฝั่งสถานศึกษาและฝั่งชุมชน</p>
+                        </div>
+                        <div class="flex bg-white p-1 rounded-xl border border-cream-200 shadow-sm">
+                            <button onclick="switchRole('school')" id="role-btn-school" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-nature-600 text-white">นักเรียน/ครู</button>
+                            <button onclick="switchRole('community')" id="role-btn-community" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-gray-600 hover:bg-cream-100">ปราชญ์ชาวบ้าน/ชุมชน</button>
+                        </div>
+                    </div>
+
+                    <!-- สถิติส่วนตัว -->
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <div class="bg-nature-50 rounded-2xl p-3 sm:p-4 border border-nature-100">
+                            <p id="profile-hours" class="font-heading text-2xl sm:text-3xl font-bold text-nature-700">12</p>
+                            <p class="text-xs text-nature-600 font-medium mt-0.5">ชั่วโมงเรียนรู้สะสม</p>
+                        </div>
+                        <div class="bg-earth-50 rounded-2xl p-3 sm:p-4 border border-earth-100">
+                            <p id="profile-joined-count" class="font-heading text-2xl sm:text-3xl font-bold text-earth-500">0</p>
+                            <p class="text-xs text-earth-600 font-medium mt-0.5">กิจกรรมที่ลงทะเบียน</p>
+                        </div>
+                        <div class="bg-amber-50 rounded-2xl p-3 sm:p-4 border border-amber-100">
+                            <p id="profile-posts-count" class="font-heading text-2xl sm:text-3xl font-bold text-amber-600">1</p>
+                            <p class="text-xs text-amber-700 font-medium mt-0.5">เรื่องราวที่แบ่งปัน</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ประวัติกิจกรรมที่ลงทะเบียน -->
+                <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-sm">
+                    <h3 class="font-heading text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+                        <i data-lucide="history" class="w-5 h-5 text-nature-600"></i> ประวัติกิจกรรมที่ลงทะเบียน
+                    </h3>
+                    <div id="profile-events-list" class="space-y-3">
+                        <!-- จะถูกเติมด้วย JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MOBILE BOTTOM NAVBAR ==================== -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-cream-200 px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] flex justify-around items-center shadow-[0_-4px_15px_rgba(0,0,0,0.04)]">
+        <button onclick="switchTab('home')" id="nav-mob-home" class="nav-mob-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-colors">
+            <i data-lucide="compass" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">แหล่งเรียนรู้</span>
+        </button>
+        <button onclick="switchTab('calendar')" id="nav-mob-calendar" class="nav-mob-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-colors">
+            <i data-lucide="calendar-days" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">กิจกรรม</span>
+        </button>
+        <button onclick="switchTab('community')" id="nav-mob-community" class="nav-mob-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-colors">
+            <i data-lucide="message-square-heart" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">แลกเปลี่ยน</span>
+        </button>
+        <button onclick="switchTab('profile')" id="nav-mob-profile" class="nav-mob-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-colors">
+            <i data-lucide="user-circle" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">โปรไฟล์</span>
+        </button>
+    </nav>
+
+    <!-- ==================== MODAL: รายละเอียดแหล่งเรียนรู้ ==================== -->
+    <div id="place-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-fade-in relative">
+            <button onclick="closePlaceModal()" class="absolute top-4 right-4 z-10 w-9 h-9 bg-white/90 hover:bg-white text-gray-700 rounded-full flex items-center justify-center shadow-md transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="place-modal-content">
+                <!-- เติมด้วย JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: สร้างโพสต์ใหม่ ==================== -->
+    <div id="post-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-fade-in relative">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-heading text-xl font-bold text-gray-800">แบ่งปันเรื่องราวการเรียนรู้</h3>
+                <button onclick="closeNewPostModal()" class="w-8 h-8 rounded-full hover:bg-cream-100 flex items-center justify-center text-gray-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="submitNewPost(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-gray-600 mb-1">หัวข้อเรื่องราว</label>
+                    <input type="text" id="new-post-title" required placeholder="เช่น สรุปทริปเรียนรู้การทำปุ๋ยหมักชีวภาพ..." class="w-full px-4 py-2.5 rounded-xl border border-cream-200 focus:outline-none focus:ring-2 focus:ring-nature-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-600 mb-1">หมวดหมู่</label>
+                    <select id="new-post-tag" class="w-full px-4 py-2.5 rounded-xl border border-cream-200 focus:outline-none focus:ring-2 focus:ring-nature-500 text-sm bg-white">
+                        <option value="เกษตร">เกษตร</option>
+                        <option value="หัตถกรรม">หัตถกรรม</option>
+                        <option value="วัฒนธรรม">วัฒนธรรม</option>
+                        <option value="สิ่งแวดล้อม">สิ่งแวดล้อม</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-600 mb-1">รายละเอียด / ประสบการณ์ที่ได้รับ</label>
+                    <textarea id="new-post-content" required rows="4" placeholder="เล่าสิ่งที่ได้เรียนรู้ร่วมกับชุมชนหรือโรงเรียน..." class="w-full px-4 py-2.5 rounded-xl border border-cream-200 focus:outline-none focus:ring-2 focus:ring-nature-500 text-sm resize-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeNewPostModal()" class="px-5 py-2.5 rounded-xl text-sm font-medium text-gray-600 hover:bg-cream-100">ยกเลิก</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-medium bg-nature-600 hover:bg-nature-700 text-white shadow-sm">โพสต์เรื่องราว</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed top-20 right-4 z-[60] hidden items-center gap-2.5 bg-nature-800 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-medium animate-fade-in">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+        <span id="toast-message">ดำเนินการเรียบร้อยแล้ว</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // --- ข้อมูลจำลอง (Mock Data) ---
+        const placesData = [
+            {
+                id: 1,
+                title: "ศูนย์การเรียนรู้เศรษฐกิจพอเพียง บ้านไร่สุขใจ",
+                category: "เกษตร",
+                location: "ต.สังขะ อ.สังขะ จ.สุรินทร์",
+                host: "พ่อใหญ่สมหมาย ใจซื่อ (ปราชญ์เกษตร)",
+                duration: "3 ชั่วโมง",
+                image: "https://placehold.co/600x400/2E6146/FFFFFF?text=บ้านไร่สุขใจ",
+                summary: "เรียนรู้การทำเกษตรผสมผสาน ปุ๋ยหมักชีวภาพ และการปลูกข้าวหอมมะลิอินทรีย์ในพื้นที่ อ.สังขะ",
+                objectives: [
+                    "เข้าใจหลักการทำเกษตรทฤษฎีใหม่และโคกหนองนาโมเดล",
+                    "ฝึกปฏิบัติการทำน้ำหมักชีวภาพและปุ๋ยอินทรีย์",
+                    "แลกเปลี่ยนองค์ความรู้การจัดการน้ำและดินในท้องถิ่น"
+                ],
+                rating: 4.9,
+                hours: 3
+            },
+            {
+                id: 2,
+                title: "กลุ่มทอผ้าไหมพื้นเมืองบ้านจารย์",
+                category: "หัตถกรรม",
+                location: "บ้านจารย์ ต.บ้านจารย์ อ.สังขะ จ.สุรินทร์",
+                host: "แม่ครูคำปุ่น ศรีสว่าง (ศิลปินพื้นบ้าน)",
+                duration: "2.5 ชั่วโมง",
+                image: "https://placehold.co/600x400/CC5E37/FFFFFF?text=ผ้าไหมบ้านจารย์",
+                summary: "สืบสานภูมิปัญญาการทอผ้าไหมสุรินทร์ ลายโฮล และลายลูกแก้ว พร้อมการย้อมสีธรรมชาติจากเปลือกไม้และครั่ง",
+                objectives: [
+                    "เรียนรู้ขั้นตอนการเตรียมเส้นไหมและการย้อมสีจากธรรมชาติ",
+                    "ทดลองทอผ้าไหมลายเอกลักษณ์ประจำ อ.สังขะ ด้วยกี่พื้นบ้าน",
+                    "สร้างความตระหนักในการอนุรักษ์งานหัตถกรรมท้องถิ่น"
+                ],
+                rating: 4.8,
+                hours: 2.5
+            },
+            {
+                id: 3,
+                title: "ปราชญ์ชาวบ้านจักสานไม้ไผ่บ้านดม",
+                category: "หัตถกรรม",
+                location: "ต.ดม อ.สังขะ จ.สุรินทร์",
+                host: "คุณตาสุทัศน์ แก้วมณี",
+                duration: "2 ชั่วโมง",
+                image: "https://placehold.co/600x400/B04A26/FFFFFF?text=จักสานบ้านดม",
+                summary: "ฝึกทักษะการเหลาตอกและสานตะกร้า กระติบข้าว และเครื่องมือดักจับปลาพื้นบ้านจากไม้ไผ่ท้องถิ่น",
+                objectives: [
+                    "รู้จักประเภทของไม้ไผ่ที่เหมาะแก่การจักสาน",
+                    "ฝึกทักษะการใช้เครื่องมืออย่างปลอดภัยและสานลวดลายพื้นฐาน",
+                    "ประยุกต์ใช้ภูมิปัญญาเพื่อผลิตบรรจุภัณฑ์รักษ์โลก"
+                ],
+                rating: 4.9,
+                hours: 2
+            },
+            {
+                id: 4,
+                title: "ศูนย์อนุรักษ์พันธุ์ไม้และป่าชุมชนโคกบัว",
+                category: "สิ่งแวดล้อม",
+                location: "ต.กระเทียม อ.สังขะ จ.สุรินทร์",
+                host: "เจ้าหน้าที่และอาสาสมัครพิทักษ์ป่าสังขะ",
+                duration: "4 ชั่วโมง",
+                image: "https://placehold.co/600x400/244D38/FFFFFF?text=ป่าชุมชนโคกบัว",
+                summary: "เดินป่าศึกษาธรรมชาติ สำรวจสมุนไพรพื้นบ้าน และร่วมกิจกรรมทำแนวกันไฟปลูกป่าเสริมในชุมชน",
+                objectives: [
+                    "จำแนกชนิดพันธุ์ไม้หายากและสมุนไพรท้องถิ่น",
+                    "เรียนรู้ความสำคัญของระบบนิเวศป่าชุมชนต่อวิถีชีวิต",
+                    "ปลูกฝังจิตสำนึกการอนุรักษ์ทรัพยากรธรรมชาติ"
+                ],
+                rating: 4.7,
+                hours: 4
+            },
+            {
+                id: 5,
+                title: "ลานวัฒนธรรมและวงดนตรีพื้นบ้านกันตรึม",
+                category: "วัฒนธรรม",
+                location: "ต.สะกาด อ.สังขะ จ.สุรินทร์",
+                host: "ครูสมพร ม่วงแก้ว",
+                duration: "2 ชั่วโมง",
+                image: "https://placehold.co/600x400/DF7A53/FFFFFF?text=กันตรึมพื้นบ้าน",
+                summary: "เรียนรู้การเล่นซอด้วง ซอตรัว กลองกันตรึม และประวัติความเป็นมาของประเพณีแซนโฎนตาใน จ.สุรินทร์",
+                objectives: [
+                    "สัมผัสเครื่องดนตรีพื้นบ้านสุรินทร์และทดลองฝึกจังหวะพื้นฐาน",
+                    "เข้าใจคุณค่าของประเพณีและคติธรรมที่แฝงอยู่ในวัฒนธรรมท้องถิ่น"
+                ],
+                rating: 5.0,
+                hours: 2
+            },
+            {
+                id: 6,
+                title: "ฟาร์มเห็ดอินทรีย์และธนาคารเมล็ดพันธุ์บ้านตาคง",
+                category: "เกษตร",
+                location: "ต.ตาคง อ.สังขะ จ.สุรินทร์",
+                host: "พี่วิทย์ เกษตรรุ่นใหม่",
+                duration: "2.5 ชั่วโมง",
+                image: "https://placehold.co/600x400/3D7A5A/FFFFFF?text=ฟาร์มเห็ดตาคง",
+                summary: "เรียนรู้การเพาะเห็ดนางฟ้าภูฐานและการเก็บรักษาเมล็ดพันธุ์ผักพื้นบ้านให้มีชีวิตยืนยาว",
+                objectives: [
+                    "เข้าใจวงจรชีวิตของเห็ดและการควบคุมความชื้นในโรงเรือน",
+                    "ฝึกการคัดเลือกและเก็บรักษาเมล็ดพันธุ์ผักพื้นบ้าน"
+                ],
+                rating: 4.8,
+                hours: 2.5
+            },
+            {
+                id: 7,
+                title: "แหล่งเรียนรู้ข้าวหอมมะลิอินทรีย์ บ้านขอนแตก",
+                category: "เกษตร",
+                location: "ต.ขอนแตก อ.สังขะ จ.สุรินทร์",
+                host: "กลุ่มวิสาหกิจชุมชนข้าวอินทรีย์บ้านขอนแตก",
+                duration: "3 ชั่วโมง",
+                image: "https://placehold.co/600x400/2E6146/FFFFFF?text=ข้าวหอมมะลิบ้านขอนแตก",
+                summary: "ศึกษาขั้นตอนการปลูกข้าวหอมมะลิสุรินทร์แบบอินทรีย์ ตั้งแต่การคัดเมล็ดพันธุ์จนถึงการสีข้าวและแปรรูป",
+                objectives: [
+                    "เข้าใจมาตรฐานเกษตรอินทรีย์และการลดใช้สารเคมี",
+                    "เรียนรู้กระบวนการจัดการผลผลิตข้าวและการสร้างมูลค่าเพิ่ม"
+                ],
+                rating: 4.9,
+                hours: 3
+            },
+            {
+                id: 8,
+                title: "กลุ่มทอผ้าไหมลายโฮลโบราณ บ้านพระแก้ว",
+                category: "หัตถกรรม",
+                location: "ต.พระแก้ว อ.สังขะ จ.สุรินทร์",
+                host: "แม่ใหญ่ทองสุข สุขเจริญ",
+                duration: "3 ชั่วโมง",
+                image: "https://placehold.co/600x400/CC5E37/FFFFFF?text=ผ้าไหมบ้านพระแก้ว",
+                summary: "เจาะลึกการมัดหมี่ลายโฮลโบราณที่เป็นเอกลักษณ์ของสุรินทร์ พร้อมสาธิตการสาวไหมแบบดั้งเดิม",
+                objectives: [
+                    "เรียนรู้วิธีมัดลายหมี่และลำดับสีของผ้าไหมลายโฮล",
+                    "ฝึกทักษะความประณีตและเข้าใจคุณค่าของงานทอมือ"
+                ],
+                rating: 4.9,
+                hours: 3
+            },
+            {
+                id: 9,
+                title: "ปราสาทบ้านสังขะ และแหล่งประวัติศาสตร์ท้องถิ่น",
+                category: "วัฒนธรรม",
+                location: "ต.สังขะ อ.สังขะ จ.สุรินทร์",
+                host: "อาจารย์สมบัติ ประวัติศาสตร์ท้องถิ่น",
+                duration: "2 ชั่วโมง",
+                image: "https://placehold.co/600x400/DF7A53/FFFFFF?text=ประวัติศาสตร์สังขะ",
+                summary: "เรียนรู้รากเหง้าประวัติศาสตร์ของเมืองสังขะ สถาปัตยกรรมโบราณ และวิถีชีวิตชาวกูย-เขมร-ลาวในอดีต",
+                objectives: [
+                    "เข้าใจความเป็นมาและการตั้งถิ่นฐานของชุมชน อ.สังขะ",
+                    "ฝึกการสืบค้นข้อมูลประวัติศาสตร์ท้องถิ่นอย่างเป็นระบบ"
+                ],
+                rating: 4.8,
+                hours: 2
+            },
+            {
+                id: 10,
+                title: "อ่างเก็บน้ำห้วยทับทัน แหล่งเรียนรู้ระบบนิเวศน้ำ",
+                category: "สิ่งแวดล้อม",
+                location: "ต.สะกาด อ.สังขะ จ.สุรินทร์",
+                host: "กลุ่มอนุรักษ์ประมงพื้นบ้านห้วยทับทัน",
+                duration: "3.5 ชั่วโมง",
+                image: "https://placehold.co/600x400/244D38/FFFFFF?text=ห้วยทับทัน",
+                summary: "ศึกษาความหลากหลายทางชีวภาพของสัตว์น้ำจืด การตรวจวัดคุณภาพน้ำ และภูมิปัญญาการจัดการแหล่งน้ำชุมชน",
+                objectives: [
+                    "เรียนรู้วิธีการสำรวจคุณภาพน้ำและสิ่งมีชีวิตในแหล่งน้ำ",
+                    "สร้างความตระหนักในการรักษาความสะอาดของแหล่งน้ำสาธารณะ"
+                ],
+                rating: 4.7,
+                hours: 3.5
+            },
+            {
+                id: 11,
+                title: "ศูนย์เรียนรู้การทำขนมพื้นบ้านสุรินทร์ บ้านทับทัน",
+                category: "วัฒนธรรม",
+                location: "ต.ทับทัน อ.สังขะ จ.สุรินทร์",
+                host: "ป้ามาลี ครัวภูมิปัญญา",
+                duration: "2 ชั่วโมง",
+                image: "https://placehold.co/600x400/B04A26/FFFFFF?text=ขนมพื้นบ้านทับทัน",
+                summary: "ลงมือทำขนมเนียล ขนมกันตือม และข้าวต้มใบมะพร้าว ขนมมงคลในงานประเพณีแซนโฎนตาและงานบุญท้องถิ่น",
+                objectives: [
+                    "รู้จักวัตถุดิบท้องถิ่นและขั้นตอนการทำขนมพื้นบ้านสุรินทร์",
+                    "เรียนรู้ความหมายของขนมแต่ละชนิดที่เชื่อมโยงกับประเพณี"
+                ],
+                rating: 5.0,
+                hours: 2
+            }
+        ];
+
+        const eventsData = [
+            {
+                id: 101,
+                title: "เวิร์กชอป: ย้อมไหมสีธรรมชาติจากเปลือกประดู่และครั่ง",
+                date: "26 ธ.ค. 2569",
+                time: "09:00 - 12:00 น.",
+                location: "กลุ่มทอผ้าไหมพื้นเมือง บ้านจารย์ อ.สังขะ",
+                host: "แม่ครูคำปุ่น ศรีสว่าง",
+                totalSeats: 25,
+                seatsLeft: 8,
+                hours: 3,
+                category: "หัตถกรรม",
+                registered: false
+            },
+            {
+                id: 102,
+                title: "ค่ายเยาวชนรักษ์ป่า: สำรวจสมุนไพร & ปลูกกล้าไม้",
+                date: "29 ธ.ค. 2569",
+                time: "08:30 - 13:30 น.",
+                location: "ป่าชุมชนโคกบัว ต.กระเทียม อ.สังขะ",
+                host: "กลุ่มอาสาสมัครพิทักษ์ป่าสังขะ",
+                totalSeats: 40,
+                seatsLeft: 14,
+                hours: 5,
+                category: "สิ่งแวดล้อม",
+                registered: false
+            },
+            {
+                id: 103,
+                title: "ลงมือทำปุ๋ยหมักไร้กลิ่น & ผักสลัดอินทรีย์ในโรงเรียน",
+                date: "5 ม.ค. 2570",
+                time: "13:00 - 15:30 น.",
+                location: "บ้านไร่สุขใจ ต.สังขะ",
+                host: "พ่อใหญ่สมหมาย ใจซื่อ",
+                totalSeats: 30,
+                seatsLeft: 19,
+                hours: 2.5,
+                category: "เกษตร",
+                registered: false
+            },
+            {
+                id: 104,
+                title: "เปิดบ้านจักสาน: สานกระติบข้าวและตะกร้าไม้ไผ่จิ๋ว",
+                date: "12 ม.ค. 2570",
+                time: "10:00 - 12:00 น.",
+                location: "บ้านดม อ.สังขะ",
+                host: "คุณตาสุทัศน์ แก้วมณี",
+                totalSeats: 20,
+                seatsLeft: 5,
+                hours: 2,
+                category: "หัตถกรรม",
+                registered: false
+            },
+            {
+                id: 105,
+                title: "กิจกรรมจิตอาสา: สำรวจคุณภาพน้ำและปล่อยพันธุ์ปลาพื้นบ้าน",
+                date: "19 ม.ค. 2570",
+                time: "08:30 - 12:00 น.",
+                location: "อ่างเก็บน้ำห้วยทับทัน ต.สะกาด",
+                host: "กลุ่มอนุรักษ์ประมงพื้นบ้านห้วยทับทัน",
+                totalSeats: 50,
+                seatsLeft: 22,
+                hours: 3.5,
+                category: "สิ่งแวดล้อม",
+                registered: false
+            },
+            {
+                id: 106,
+                title: "เวิร์กชอป: ฝึกมัดหมี่ลายโฮลและสาวไหมพื้นบ้าน",
+                date: "26 ม.ค. 2570",
+                time: "09:00 - 12:00 น.",
+                location: "บ้านพระแก้ว ต.พระแก้ว อ.สังขะ",
+                host: "แม่ใหญ่ทองสุข สุขเจริญ",
+                totalSeats: 15,
+                seatsLeft: 4,
+                hours: 3,
+                category: "หัตถกรรม",
+                registered: false
+            },
+            {
+                id: 107,
+                title: "ชวนทำขนมมงคลสุรินทร์: ขนมเนียลและข้าวต้มใบมะพร้าว",
+                date: "2 ก.พ. 2570",
+                time: "13:00 - 15:00 น.",
+                location: "บ้านทับทัน ต.ทับทัน อ.สังขะ",
+                host: "ป้ามาลี ครัวภูมิปัญญา",
+                totalSeats: 25,
+                seatsLeft: 11,
+                hours: 2,
+                category: "วัฒนธรรม",
+                registered: false
+            },
+            {
+                id: 108,
+                title: "เดินเท้าเรียนรู้ประวัติศาสตร์เมืองสังขะกับมัคคุเทศก์น้อย",
+                date: "9 ก.พ. 2570",
+                time: "09:00 - 11:00 น.",
+                location: "ต.สังขะ อ.สังขะ จ.สุรินทร์",
+                host: "อาจารย์สมบัติ ประวัติศาสตร์ท้องถิ่น",
+                totalSeats: 35,
+                seatsLeft: 18,
+                hours: 2,
+                category: "วัฒนธรรม",
+                registered: false
+            },
+            {
+                id: 109,
+                title: "เรียนรู้วงจรเกษตรอินทรีย์และคัดพันธุ์ข้าวหอมมะลิสุรินทร์",
+                date: "16 ก.พ. 2570",
+                time: "08:30 - 11:30 น.",
+                location: "บ้านขอนแตก ต.ขอนแตก อ.สังขะ",
+                host: "กลุ่มวิสาหกิจชุมชนข้าวอินทรีย์บ้านขอนแตก",
+                totalSeats: 30,
+                seatsLeft: 12,
+                hours: 3,
+                category: "เกษตร",
+                registered: false
+            }
+        ];
+
+        let postsData = [
+            {
+                id: 1,
+                author: "ครูวิภาดา รักเรียน",
+                role: "คุณครู รร.สังขะวิทยา",
+                avatar: "https://placehold.co/100x100/2E6146/FFFFFF?text=คว",
+                time: "2 ชั่วโมงที่แล้ว",
+                tag: "เกษตร",
+                title: "พานักเรียน ม.2 ไปเรียนรู้การทำปุ๋ยหมักที่บ้านไร่สุขใจ ต.สังขะ",
+                content: "เด็กๆ สนุกและตื่นเต้นกันมากที่ได้ลงมือคลุกเคล้าปุ๋ยด้วยตัวเอง พ่อใหญ่สมหมายใจดีและเล่าเรื่องดินดี-น้ำดีได้เข้าใจง่ายมากค่ะ ตอนนี้กลับมาเตรียมแปลงผักอินทรีย์ที่โรงเรียนต่อแล้ว 🌱",
+                likes: 24,
+                liked: false,
+                comments: 5
+            },
+            {
+                id: 2,
+                author: "แม่ครูคำปุ่น ศรีสว่าง",
+                role: "ปราชญ์ชาวบ้าน/ชุมชน",
+                avatar: "https://placehold.co/100x100/CC5E37/FFFFFF?text=คป",
+                time: "เมื่อวานนี้",
+                tag: "หัตถกรรม",
+                title: "ขอบคุณน้องๆ ที่มาช่วยสืบสานลายผ้าไหมพื้นเมืองบ้านจารย์",
+                content: "ดีใจมากที่เห็นคนรุ่นใหม่ในสังขะสนใจงานทอผ้าไหมและสีธรรมชาติจากเปลือกไม้ในหมู่บ้านเรา สัปดาห์หน้ากลุ่มแม่บ้านเตรียมแก่นขนุนและครั่งไว้ต้อนรับโรงเรียนต่อไปแล้วนะคะ ยินดีต้อนรับเสมอจ้า 🧵",
+                likes: 41,
+                liked: true,
+                comments: 12
+            },
+            {
+                id: 3,
+                author: "นายณัฐพล สายลม",
+                role: "นักเรียน ม.5 รร.สังขะ",
+                avatar: "https://placehold.co/100x100/244D38/FFFFFF?text=ณพ",
+                time: "2 วันที่แล้ว",
+                tag: "สิ่งแวดล้อม",
+                title: "สรุปกิจกรรมเดินป่าสำรวจสมุนไพรที่ป่าชุมชนโคกบัว",
+                content: "ได้รู้จักต้นไม้สมุนไพรที่ไม่เคยเห็นมาก่อนเยอะเลยครับ แถมยังได้ช่วยพี่ๆ เจ้าหน้าที่ทำแนวกันไฟด้วย เหนื่อยแต่ภูมิใจมากที่ได้มีส่วนช่วยดูแลป่าในบ้านเกิดของเรา 🌳",
+                likes: 19,
+                liked: false,
+                comments: 4
+            },
+            {
+                id: 4,
+                author: "ครูสมพร ม่วงแก้ว",
+                role: "ปราชญ์ชาวบ้าน/ชุมชน",
+                avatar: "https://placehold.co/100x100/DF7A53/FFFFFF?text=สป",
+                time: "3 วันที่แล้ว",
+                tag: "วัฒนธรรม",
+                title: "เปิดรับสมัครเยาวชนฝึกเล่นซอและกลองกันตรึมรุ่นใหม่",
+                content: "วันเสาร์นี้ที่ลานวัฒนธรรม ต.สะกาด เปิดสอนพื้นฐานดนตรีพื้นบ้านกันตรึมฟรีสำหรับนักเรียนทุกคนนะครับ ไม่จำเป็นต้องมีพื้นฐานก็มาลองจับเครื่องดนตรีกันได้ ยินดีต้อนรับครับ 🎶",
+                likes: 35,
+                liked: false,
+                comments: 9
+            },
+            {
+                id: 5,
+                author: "ด.ญ. กานต์สินี ใจดี",
+                role: "นักเรียน/ครู",
+                avatar: "https://placehold.co/100x100/2E6146/FFFFFF?text=นร",
+                time: "4 วันที่แล้ว",
+                tag: "หัตถกรรม",
+                title: "ลองสานกระติบข้าวไม้ไผ่ใบแรกในชีวิตที่บ้านดม",
+                content: "ตอนเหลาตอกไม้ไผ่แอบยากนิดหน่อยค่ะ แต่คุณตาสุทัศน์ใจเย็นและสอนละเอียดมาก พอสานเสร็จเป็นรูปเป็นร่างแล้วภูมิใจสุดๆ จะเอากลับไปฝากคุณยายที่บ้านค่ะ 🧺",
+                likes: 28,
+                liked: false,
+                comments: 7
+            },
+            {
+                id: 6,
+                author: "พี่วิทย์ เกษตรรุ่นใหม่",
+                role: "ปราชญ์ชาวบ้าน/ชุมชน",
+                avatar: "https://placehold.co/100x100/3D7A5A/FFFFFF?text=วท",
+                time: "5 วันที่แล้ว",
+                tag: "เกษตร",
+                title: "แจกฟรี! เมล็ดพันธุ์ผักพื้นบ้านสำหรับแปลงเกษตรโรงเรียน",
+                content: "ธนาคารเมล็ดพันธุ์บ้านตาคงเตรียมเมล็ดถั่วฝักยาว ผักบุ้ง และพริกพื้นบ้านไว้แจกให้โรงเรียนในเขต อ.สังขะ ที่สนใจนำไปปลูกในโครงการอาหารกลางวัน สามารถนัดหมายผ่านแอปเข้ามาได้เลยครับ 🌾",
+                likes: 52,
+                liked: true,
+                comments: 15
+            },
+            {
+                id: 7,
+                author: "ป้ามาลี ครัวภูมิปัญญา",
+                role: "ปราชญ์ชาวบ้าน/ชุมชน",
+                avatar: "https://placehold.co/100x100/B04A26/FFFFFF?text=มล",
+                time: "1 สัปดาห์ที่แล้ว",
+                tag: "วัฒนธรรม",
+                title: "บรรยากาศนักเรียนมาฝึกห่อข้าวต้มใบมะพร้าวที่บ้านทับทัน",
+                content: "น้องๆ ตั้งใจเรียนและห่อได้สวยเกินคาดเลยค่ะ กลิ่นหอมฟุ้งไปทั้งครัว ขอบคุณคุณครูที่พาเด็กๆ มาเรียนรู้วิถีขนมพื้นบ้านสุรินทร์ด้วยกันนะคะ 🥥",
+                likes: 31,
+                liked: false,
+                comments: 6
+            }
+        ];
+
+        // --- สถานะของแอป (State) ---
+        let currentTab = 'home';
+        let currentCategory = 'ทั้งหมด';
+        let currentRole = 'school'; // 'school' หรือ 'community'
+        let baseHours = 12;
+
+        const roleProfiles = {
+            school: {
+                name: "ด.ญ. กานต์สินี ใจดี",
+                badge: "นักเรียน/ครู",
+                org: "โรงเรียนสังขะวิทยา อ.สังขะ จ.สุรินทร์ • ชั้น ม.2",
+                avatar: "https://placehold.co/150x150/2E6146/FFFFFF?text=ST",
+                dotColor: "bg-nature-500",
+                badgeClass: "bg-nature-100 text-nature-700"
+            },
+            community: {
+                name: "พ่อใหญ่สมหมาย ใจซื่อ",
+                badge: "ปราชญ์ชาวบ้าน/ชุมชน",
+                org: "ศูนย์การเรียนรู้บ้านไร่สุขใจ ต.สังขะ จ.สุรินทร์ • วิทยากรชุมชน",
+                avatar: "https://placehold.co/150x150/CC5E37/FFFFFF?text=CM",
+                dotColor: "bg-earth-500",
+                badgeClass: "bg-earth-100 text-earth-600"
+            }
+        };
+
+        // --- ฟังก์ชันจัดการ UI และ Tab ---
+        function switchTab(tabId) {
+            currentTab = tabId;
+            // ซ่อนทุกหน้า
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // แสดงหน้าที่เลือก
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // อัปเดตสไตล์ปุ่ม Desktop Nav
+            document.querySelectorAll('.nav-desk-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-nature-700', 'shadow-sm');
+                btn.classList.add('text-gray-600', 'hover:text-nature-700');
+            });
+            const activeDeskBtn = document.getElementById(`nav-desk-${tabId}`);
+            if (activeDeskBtn) {
+                activeDeskBtn.classList.add('bg-white', 'text-nature-700', 'shadow-sm');
+                activeDeskBtn.classList.remove('text-gray-600', 'hover:text-nature-700');
+            }
+
+            // อัปเดตสไตล์ปุ่ม Mobile Bottom Nav
+            document.querySelectorAll('.nav-mob-btn').forEach(btn => {
+                btn.classList.remove('text-nature-600', 'bg-nature-50');
+                btn.classList.add('text-gray-400');
+            });
+            const activeMobBtn = document.getElementById(`nav-mob-${tabId}`);
+            if (activeMobBtn) {
+                activeMobBtn.classList.add('text-nature-600', 'bg-nature-50');
+                activeMobBtn.classList.remove('text-gray-400');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        // --- ฟังก์ชันแสดง Toast แจ้งเตือน ---
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // --- หน้าแรก: แหล่งเรียนรู้ ---
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "cat-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all bg-nature-600 text-white shadow-sm";
+                } else {
+                    btn.className = "cat-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-gray-600 border border-cream-200 hover:border-nature-500";
+                }
+            });
+            renderPlaces();
+        }
+
+        function getCategoryColor(cat) {
+            const colors = {
+                'เกษตร': 'bg-nature-100 text-nature-700',
+                'หัตถกรรม': 'bg-earth-100 text-earth-600',
+                'วัฒนธรรม': 'bg-amber-100 text-amber-700',
+                'สิ่งแวดล้อม': 'bg-emerald-100 text-emerald-700'
+            };
+            return colors[cat] || 'bg-gray-100 text-gray-700';
+        }
+
+        function renderPlaces() {
+            const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+            const filtered = placesData.filter(place => {
+                const matchCat = currentCategory === 'ทั้งหมด' || place.category === currentCategory;
+                const matchSearch = place.title.toLowerCase().includes(searchQuery) ||
+                                    place.location.toLowerCase().includes(searchQuery) ||
+                                    place.host.toLowerCase().includes(searchQuery) ||
+                                    place.summary.toLowerCase().includes(searchQuery);
+                return matchCat && matchSearch;
+            });
+
+            document.getElementById('places-count').textContent = `${filtered.length} แห่ง`;
+            const grid = document.getElementById('places-grid');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-cream-200">
+                        <i data-lucide="search-x" class="w-12 h-12 text-gray-300 mx-auto mb-3"></i>
+                        <p class="font-heading text-lg font-medium text-gray-600">ไม่พบแหล่งเรียนรู้ที่ค้นหา</p>
+                        <p class="text-sm text-gray-400">ลองเปลี่ยนคำค้นหาหรือเลือกหมวดหมู่ "ทั้งหมด"</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            grid.innerHTML = filtered.map(place => `
+                <article onclick="openPlaceModal(${place.id})" class="group bg-white rounded-3xl overflow-hidden border border-cream-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
+                    <div class="relative h-44 overflow-hidden bg-cream-100">
+                        <img src="${place.image}" alt="${place.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold shadow-sm ${getCategoryColor(place.category)}">
+                            ${place.category}
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm text-white text-xs px-2.5 py-1 rounded-full flex items-center gap-1">
+                            <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i> ${place.rating}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="font-heading font-semibold text-lg text-gray-800 group-hover:text-nature-600 transition-colors mb-1.5 line-clamp-1">${place.title}</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2 flex-1">${place.summary}</p>
+                        <div class="pt-3 border-t border-cream-100 flex items-center justify-between text-xs text-gray-500">
+                            <span class="flex items-center gap-1 truncate max-w-[65%]">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-earth-500 shrink-0"></i> ${place.location}
+                            </span>
+                            <span class="flex items-center gap-1 text-nature-600 font-medium">
+                                <i data-lucide="clock" class="w-3.5 h-3.5"></i> ${place.duration}
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // --- Modal รายละเอียดแหล่งเรียนรู้ ---
+        function openPlaceModal(id) {
+            const place = placesData.find(p => p.id === id);
+            if (!place) return;
+
+            const modal = document.getElementById('place-modal');
+            const content = document.getElementById('place-modal-content');
+
+            content.innerHTML = `
+                <div class="relative h-56 sm:h-64 bg-cream-100">
+                    <img src="${place.image}" alt="${place.title}" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-4 left-6 right-6 text-white">
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-2 ${getCategoryColor(place.category)}">${place.category}</span>
+                        <h2 class="font-heading text-xl sm:text-2xl font-bold leading-snug">${place.title}</h2>
+                    </div>
+                </div>
+                <div class="p-6 space-y-5">
+                    <p class="text-sm sm:text-base text-gray-600 leading-relaxed">${place.summary}</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-cream-50 p-4 rounded-2xl border border-cream-200 text-sm">
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="user-check" class="w-5 h-5 text-nature-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="text-xs text-gray-500">วิทยากรชุมชน</p>
+                                <p class="font-medium text-gray-800">${place.host}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="clock" class="w-5 h-5 text-earth-500 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="text-xs text-gray-500">ระยะเวลาเรียนรู้</p>
+                                <p class="font-medium text-gray-800">${place.duration}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-nature-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="text-xs text-gray-500">สถานที่</p>
+                                <p class="font-medium text-gray-800">${place.location}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-heading font-semibold text-gray-800 mb-2 flex items-center gap-2">
+                            <i data-lucide="target" class="w-4 h-4 text-earth-500"></i> วัตถุประสงค์การเรียนรู้
+                        </h4>
+                        <ul class="space-y-2">
+                            ${place.objectives.map(obj => `
+                                <li class="flex items-start gap-2 text-sm text-gray-600">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-nature-500 shrink-0 mt-0.5"></i>
+                                    <span>${obj}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="pt-4 border-t border-cream-200 flex flex-col sm:flex-row gap-3 justify-end">
+                        <button onclick="closePlaceModal()" class="px-5 py-3 rounded-2xl text-sm font-medium text-gray-600 hover:bg-cream-100 transition-colors">ปิดหน้าต่าง</button>
+                        <button onclick="bookPlace('${place.title}')" class="px-6 py-3 rounded-2xl text-sm font-medium bg-nature-600 hover:bg-nature-700 text-white shadow-md shadow-nature-600/20 flex items-center justify-center gap-2 transition-all">
+                            <i data-lucide="calendar-plus" class="w-4 h-4"></i> นัดหมายการเรียนรู้
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closePlaceModal() {
+            const modal = document.getElementById('place-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function bookPlace(title) {
+            closePlaceModal();
+            showToast(`ส่งคำขอนัดหมายไปยัง "${title}" เรียบร้อยแล้ว`);
+        }
+
+        // --- หน้า 2: ปฏิทินกิจกรรม ---
+        function toggleRegisterEvent(eventId) {
+            const ev = eventsData.find(e => e.id === eventId);
+            if (!ev) return;
+
+            if (ev.registered) {
+                ev.registered = false;
+                ev.seatsLeft += 1;
+                showToast(`ยกเลิกการลงทะเบียน "${ev.title}" แล้ว`);
+            } else {
+                if (ev.seatsLeft <= 0) {
+                    showToast('ขออภัย ที่นั่งเต็มแล้ว');
+                    return;
+                }
+                ev.registered = true;
+                ev.seatsLeft -= 1;
+                showToast(`ลงทะเบียน "${ev.title}" สำเร็จ! (+${ev.hours} ชม.)`);
+            }
+
+            renderEvents();
+            renderProfile();
+        }
+
+        function renderEvents() {
+            const container = document.getElementById('events-list');
+            const registeredCount = eventsData.filter(e => e.registered).length;
+            const addedHours = eventsData.filter(e => e.registered).reduce((sum, e) => sum + e.hours, 0);
+
+            document.getElementById('stat-total-events').textContent = eventsData.length;
+            document.getElementById('stat-registered-events').textContent = registeredCount;
+            document.getElementById('stat-total-hours').textContent = `${baseHours + addedHours} ชม.`;
+
+            container.innerHTML = eventsData.map(ev => {
+                const percentFilled = Math.round(((ev.totalSeats - ev.seatsLeft) / ev.totalSeats) * 100);
+                return `
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-cream-200 shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+                        <!-- กล่องวันที่ -->
+                        <div class="bg-nature-50 border border-nature-100 rounded-2xl p-3 sm:p-4 text-center min-w-[100px] shrink-0 w-full sm:w-auto flex sm:flex-col items-center justify-between sm:justify-center">
+                            <span class="text-xs font-semibold text-nature-600 uppercase">${ev.date.split(' ')[1]} ${ev.date.split(' ')[2]}</span>
+                            <span class="font-heading text-2xl sm:text-3xl font-bold text-nature-700 leading-none my-0 sm:my-1">${ev.date.split(' ')[0]}</span>
+                            <span class="text-[11px] text-gray-500">${ev.hours} ชม.</span>
+                        </div>
+
+                        <!-- รายละเอียด -->
+                        <div class="flex-1 w-full">
+                            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium ${getCategoryColor(ev.category)}">${ev.category}</span>
+                                <span class="text-xs text-gray-500 flex items-center gap-1">
+                                    <i data-lucide="clock" class="w-3.5 h-3.5"></i> ${ev.time}
+                                </span>
+                            </div>
+                            <h3 class="font-heading text-lg font-semibold text-gray-800 mb-2">${ev.title}</h3>
+                            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500 mb-3">
+                                <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-earth-500"></i> ${ev.location}</span>
+                                <span class="flex items-center gap-1"><i data-lucide="user" class="w-3.5 h-3.5 text-nature-600"></i> ${ev.host}</span>
+                            </div>
+                            <!-- แถบที่นั่งคงเหลือ -->
+                            <div class="flex items-center gap-3 max-w-xs">
+                                <div class="flex-1 h-2 bg-cream-100 rounded-full overflow-hidden">
+                                    <div class="h-full ${ev.seatsLeft <= 5 ? 'bg-earth-500' : 'bg-nature-500'} rounded-full transition-all duration-300" style="width: ${percentFilled}%"></div>
+                                </div>
+                                <span class="text-xs font-medium ${ev.seatsLeft <= 5 ? 'text-earth-600' : 'text-gray-600'}">เหลือ ${ev.seatsLeft} ที่นั่ง</span>
+                            </div>
+                        </div>
+
+                        <!-- ปุ่มลงทะเบียน -->
+                        <div class="w-full sm:w-auto shrink-0">
+                            <button onclick="toggleRegisterEvent(${ev.id})" class="w-full sm:w-auto px-5 py-3 rounded-2xl text-sm font-medium transition-all flex items-center justify-center gap-2 ${
+                                ev.registered 
+                                ? 'bg-nature-100 text-nature-700 hover:bg-nature-200 border border-nature-200' 
+                                : 'bg-earth-500 hover:bg-earth-600 text-white shadow-md shadow-earth-500/20'
+                            }">
+                                <i data-lucide="${ev.registered ? 'check-circle-2' : 'ticket'}" class="w-4 h-4"></i>
+                                ${ev.registered ? 'ลงทะเบียนแล้ว' : 'ลงทะเบียนเข้าร่วม'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // --- หน้า 3: พื้นที่แลกเปลี่ยน ---
+        function toggleLike(postId) {
+            const post = postsData.find(p => p.id === postId);
+            if (!post) return;
+            post.liked = !post.liked;
+            post.likes += post.liked ? 1 : -1;
+            renderPosts();
+        }
+
+        function renderPosts() {
+            const container = document.getElementById('posts-list');
+            container.innerHTML = postsData.map(post => `
+                <article class="bg-white rounded-3xl p-5 sm:p-6 border border-cream-200 shadow-sm">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <img src="${post.avatar}" alt="${post.author}" class="w-11 h-11 rounded-full object-cover border border-cream-200">
+                            <div>
+                                <h4 class="font-heading font-semibold text-gray-800 leading-tight">${post.author}</h4>
+                                <p class="text-xs text-gray-500">${post.role} • ${post.time}</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-medium ${getCategoryColor(post.tag)}">${post.tag}</span>
+                    </div>
+                    <h3 class="font-heading text-lg font-semibold text-gray-800 mb-2">${post.title}</h3>
+                    <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-4">${post.content}</p>
+                    <div class="pt-3 border-t border-cream-100 flex items-center gap-6">
+                        <button onclick="toggleLike(${post.id})" class="flex items-center gap-1.5 text-sm font-medium transition-colors ${post.liked ? 'text-earth-500' : 'text-gray-500 hover:text-earth-500'}">
+                            <i data-lucide="heart" class="w-4 h-4 ${post.liked ? 'fill-earth-500' : ''}"></i> ${post.likes} ถูกใจ
+                        </button>
+                        <button onclick="showToast('เปิดดูความคิดเห็น (${post.comments})')" class="flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-nature-600 transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> ${post.comments} ความคิดเห็น
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openNewPostModal() {
+            const modal = document.getElementById('post-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeNewPostModal() {
+            const modal = document.getElementById('post-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitNewPost(e) {
+            e.preventDefault();
+            const title = document.getElementById('new-post-title').value.trim();
+            const tag = document.getElementById('new-post-tag').value;
+            const content = document.getElementById('new-post-content').value.trim();
+            const profile = roleProfiles[currentRole];
+
+            postsData.unshift({
+                id: Date.now(),
+                author: profile.name,
+                role: profile.badge,
+                avatar: profile.avatar,
+                time: "เมื่อสักครู่",
+                tag,
+                title,
+                content,
+                likes: 0,
+                liked: false,
+                comments: 0
+            });
+
+            document.getElementById('new-post-title').value = '';
+            document.getElementById('new-post-content').value = '';
+            closeNewPostModal();
+            renderPosts();
+            renderProfile();
+            showToast('โพสต์เรื่องราวของคุณเรียบร้อยแล้ว!');
+        }
+
+        // --- หน้า 4: โปรไฟล์ ---
+        function switchRole(role) {
+            currentRole = role;
+            const schoolBtn = document.getElementById('role-btn-school');
+            const commBtn = document.getElementById('role-btn-community');
+
+            if (role === 'school') {
+                schoolBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-nature-600 text-white";
+                commBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-gray-600 hover:bg-cream-100";
+            } else {
+                commBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-earth-500 text-white";
+                schoolBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-gray-600 hover:bg-cream-100";
+            }
+
+            renderProfile();
+            showToast(`สลับเป็นบทบาท "${roleProfiles[role].badge}" แล้ว`);
+        }
+
+        function renderProfile() {
+            const p = roleProfiles[currentRole];
+            const registeredEvents = eventsData.filter(e => e.registered);
+            const addedHours = registeredEvents.reduce((sum, e) => sum + e.hours, 0);
+
+            // อัปเดต Header
+            document.getElementById('header-role-dot').className = `w-2.5 h-2.5 rounded-full ${p.dotColor}`;
+            document.getElementById('header-role-text').textContent = p.badge;
+            document.getElementById('header-avatar').src = p.avatar;
+
+            // อัปเดตหน้า Profile
+            document.getElementById('profile-avatar').src = p.avatar;
+            document.getElementById('profile-name').textContent = p.name;
+            document.getElementById('profile-badge').textContent = p.badge;
+            document.getElementById('profile-badge').className = `inline-flex items-center self-center sm:self-auto gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium ${p.badgeClass}`;
+            document.getElementById('profile-org').textContent = p.org;
+
+            document.getElementById('profile-hours').textContent = baseHours + addedHours;
+            document.getElementById('profile-joined-count').textContent = registeredEvents.length;
+            document.getElementById('profile-posts-count').textContent = postsData.filter(post => post.author === p.name).length;
+
+            // รายการกิจกรรมที่ลงทะเบียนในหน้าโปรไฟล์
+            const listContainer = document.getElementById('profile-events-list');
+            if (registeredEvents.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="text-center py-8 bg-cream-50 rounded-2xl border border-dashed border-cream-200">
+                        <p class="text-sm text-gray-500 mb-2">ยังไม่มีกิจกรรมที่ลงทะเบียน</p>
+                        <button onclick="switchTab('calendar')" class="text-xs font-semibold text-nature-600 hover:underline">ไปดูปฏิทินกิจกรรม →</button>
+                    </div>
+                `;
+            } else {
+                listContainer.innerHTML = registeredEvents.map(ev => `
+                    <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-cream-50 border border-cream-200">
+                        <div>
+                            <p class="font-heading font-medium text-sm text-gray-800">${ev.title}</p>
+                            <p class="text-xs text-gray-500">${ev.date} • ${ev.location}</p>
+                        </div>
+                        <span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-medium bg-nature-100 text-nature-700">+${ev.hours} ชม.</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // --- เริ่มต้นการทำงาน ---
+        window.onload = function() {
+            switchTab('home');
+            renderPlaces();
+            renderEvents();
+            renderPosts();
+            renderProfile();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
+```
